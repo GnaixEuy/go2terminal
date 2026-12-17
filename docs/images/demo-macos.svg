@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="macOS：点击 Finder 工具栏中的 go2terminal 按钮，在当前目录打开终端">
+  <style>
+    .ui { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; }
+  </style>
+  <defs>
+    <linearGradient id="backdrop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9eef7"/>
+      <stop offset="1" stop-color="#d6dfee"/>
+    </linearGradient>
+    <linearGradient id="folder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1e293b" flood-opacity=".22"/>
+    </filter>
+    <symbol id="logo" viewBox="0 0 128 128">
+      <rect x="4" y="4" width="120" height="120" rx="28" fill="#1a212d"/>
+      <path d="M22 42a7 7 0 0 1 7-7h21l9 8h40a7 7 0 0 1 7 7v43a7 7 0 0 1-7 7H29a7 7 0 0 1-7-7z" fill="url(#folder)"/>
+      <path d="M41 61l13 11-13 11" fill="none" stroke="#0f141d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="62" y="79" width="26" height="7" rx="3.5" fill="#0f141d"/>
+    </symbol>
+    <symbol id="dir" viewBox="0 0 48 40">
+      <path d="M2 6a4 4 0 0 1 4-4h12l5 5h19a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="url(#folder)"/>
+    </symbol>
+    <symbol id="doc" viewBox="0 0 48 40">
+      <path d="M12 2h17l9 9v25a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#c3cad6" stroke-width="1.5"/>
+      <path d="M29 2v9h9" fill="#eef1f6" stroke="#c3cad6" stroke-width="1.5"/>
+    </symbol>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="20" fill="url(#backdrop)"/>
+
+  <!-- Finder 风格窗口 -->
+  <g class="ui" filter="url(#shadow)">
+    <rect x="32" y="46" width="476" height="318" rx="12" fill="#fff" stroke="#cfd6e2"/>
+  </g>
+  <g class="ui">
+    <path d="M32 58a12 12 0 0 1 12-12h452a12 12 0 0 1 12 12v40H32z" fill="#f5f6f8"/>
+    <line x1="32" y1="98" x2="508" y2="98" stroke="#e1e5ec"/>
+    <circle cx="54" cy="72" r="6" fill="#ff5f57"/>
+    <circle cx="74" cy="72" r="6" fill="#febc2e"/>
+    <circle cx="94" cy="72" r="6" fill="#28c840"/>
+    <path d="M128 66l-6 6 6 6M146 66l6 6-6 6" fill="none" stroke="#8a93a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="170" y="77" font-size="15" font-weight="600" fill="#1f2937">demo-project</text>
+    <g fill="#9aa3b2">
+      <rect x="352" y="63" width="8" height="8" rx="1.5"/><rect x="362" y="63" width="8" height="8" rx="1.5"/>
+      <rect x="352" y="73" width="8" height="8" rx="1.5"/><rect x="362" y="73" width="8" height="8" rx="1.5"/>
+      <circle cx="398" cy="72" r="7" fill="none" stroke="#9aa3b2" stroke-width="2"/>
+      <path d="M403 77l5 5" stroke="#9aa3b2" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <!-- go2terminal 工具栏按钮 -->
+    <rect x="430" y="57" width="40" height="30" rx="8" fill="#e8f1ff" stroke="#3b82f6" stroke-width="2.5"/>
+    <use href="#logo" x="439" y="61" width="22" height="22"/>
+
+    <!-- 侧边栏 -->
+    <path d="M32 98h126v254a12 12 0 0 1-12 12H44a12 12 0 0 1-12-12z" fill="#f2f4f7"/>
+    <text x="48" y="124" font-size="11" font-weight="600" fill="#9aa3b2">Favorites</text>
+    <text x="56" y="150" font-size="13" fill="#374151">Desktop</text>
+    <text x="56" y="176" font-size="13" fill="#374151">Documents</text>
+    <rect x="42" y="187" width="106" height="24" rx="6" fill="#dde3ec"/>
+    <text x="56" y="204" font-size="13" fill="#111827">Projects</text>
+    <text x="56" y="232" font-size="13" fill="#374151">Downloads</text>
+
+    <!-- 文件 -->
+    <g font-size="12" fill="#374151" text-anchor="middle">
+      <use href="#dir" x="186" y="124" width="56" height="46"/><text x="214" y="186">src</text>
+      <use href="#dir" x="266" y="124" width="56" height="46"/><text x="294" y="186">docs</text>
+      <use href="#doc" x="346" y="124" width="56" height="46"/><text x="374" y="186">go.mod</text>
+      <use href="#doc" x="426" y="124" width="56" height="46"/><text x="454" y="186">main.go</text>
+      <use href="#doc" x="186" y="214" width="56" height="46"/><text x="214" y="276">README.md</text>
+    </g>
+
+    <!-- 鼠标指针 -->
+    <path d="M458 82l0 24 6-6 5 11 4-2-5-11 8 0z" fill="#111827" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="492" cy="40" r="13" fill="#3b82f6"/>
+    <text x="492" y="45" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  </g>
+
+  <!-- 箭头 -->
+  <path d="M520 205C548 205 552 205 574 205" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+
+  <!-- 终端窗口 -->
+  <g filter="url(#shadow)">
+    <rect x="588" y="74" width="342" height="262" rx="12" fill="#1b1f2a"/>
+  </g>
+  <g class="ui">
+    <path d="M588 86a12 12 0 0 1 12-12h318a12 12 0 0 1 12 12v22H588z" fill="#262b38"/>
+    <circle cx="608" cy="91" r="6" fill="#ff5f57"/>
+    <circle cx="628" cy="91" r="6" fill="#febc2e"/>
+    <circle cx="648" cy="91" r="6" fill="#28c840"/>
+    <text x="759" y="96" font-size="12" fill="#8b93a7" text-anchor="middle">demo-project — zsh</text>
+    <circle cx="920" cy="66" r="13" fill="#3b82f6"/>
+    <text x="920" y="71" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  </g>
+  <g class="mono" fill="#d7dce5">
+    <text x="606" y="140"><tspan fill="#4ade80">➜</tspan> <tspan fill="#7dd3fc">demo-project</tspan> pwd</text>
+    <text x="606" y="164" fill="#aab2c0">/Users/you/Projects/demo-project</text>
+    <text x="606" y="196"><tspan fill="#4ade80">➜</tspan> <tspan fill="#7dd3fc">demo-project</tspan> ls</text>
+    <text x="606" y="220" fill="#aab2c0" xml:space="preserve">README.md  docs  go.mod  main.go  src</text>
+    <text x="606" y="252"><tspan fill="#4ade80">➜</tspan> <tspan fill="#7dd3fc">demo-project</tspan></text>
+    <rect x="728" y="239" width="9" height="17" fill="#d7dce5"/>
+  </g>
+</svg>
