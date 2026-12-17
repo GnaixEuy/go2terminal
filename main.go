@@ -39,7 +39,15 @@ func run(args []string, stdout, stderr io.Writer) error {
 	if len(args) > 0 {
 		switch args[0] {
 		case "install":
-			return install(stdout)
+			// 从 Finder/资源管理器启动时读不到 shell 中的环境变量，
+			// 所以把 -t 指定的终端写进安装结果。
+			fs := flag.NewFlagSet(appName+" install", flag.ContinueOnError)
+			fs.SetOutput(stderr)
+			app := fs.String("t", os.Getenv("GO2TERMINAL_APP"), "安装后默认使用的终端程序")
+			if err := fs.Parse(args[1:]); err != nil {
+				return err
+			}
+			return install(stdout, *app)
 		case "uninstall":
 			return uninstall(stdout)
 		}
@@ -90,7 +98,7 @@ func parseFlags(args []string, stderr io.Writer) (options, bool, error) {
 	fs.Usage = func() {
 		fmt.Fprintf(stderr, `用法:
   %[1]s [选项] [目录]   在目录中打开终端（默认当前目录）
-  %[1]s install         安装到系统（macOS: ~/Applications/%[1]s.app；Windows: 右键菜单）
+  %[1]s install [-t 终端]  安装到系统（macOS: ~/Applications/%[1]s.app；Windows: 右键菜单）
   %[1]s uninstall       卸载 install 安装的内容
 
 选项:

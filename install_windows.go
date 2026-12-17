@@ -15,7 +15,7 @@ var contextMenuKeys = []string{
 	`HKCU\Software\Classes\Directory\shell\` + appName,            // 文件夹图标右键
 }
 
-func install(w io.Writer) error {
+func install(w io.Writer, terminal string) error {
 	exe, err := os.Executable()
 	if err != nil {
 		return err
@@ -24,6 +24,9 @@ func install(w io.Writer) error {
 		return err
 	}
 	command := fmt.Sprintf(`"%s" "%%V"`, exe)
+	if terminal != "" {
+		command = fmt.Sprintf(`"%s" -t "%s" "%%V"`, exe, terminal)
+	}
 	for _, key := range contextMenuKeys {
 		steps := [][]string{
 			{"add", key, "/ve", "/d", "在此处打开终端 (go2terminal)", "/f"},

@@ -10,7 +10,7 @@ import (
 // resolveDir 决定在哪个目录打开终端：
 //  1. 命令行显式传入的目录；
 //  2. -finder，或在 macOS 上以 .app 形式启动（工作目录为 /）时，取 Finder 前台窗口目录；
-//  3. 当前工作目录。
+//  3. 当前工作目录（以 .app 启动且读不到 Finder 目录时为主目录）。
 //
 // 传入的是文件时取其所在目录。finder 为 nil 表示当前平台不支持 Finder。
 func resolveDir(opts options, getwd func() (string, error), finder func() (string, error)) (string, error) {
@@ -32,8 +32,13 @@ func resolveDir(opts options, getwd func() (string, error), finder func() (strin
 				dir = fd
 			case opts.finder:
 				return "", fmt.Errorf("读取 Finder 当前目录失败：%w", err)
+			case cwd == "/":
+				// 自动模式下读取失败（如「最近使用」等虚拟位置），
+				// 以 .app 启动时退回主目录，比根目录更有用。
+				if home, err := os.UserHomeDir(); err == nil {
+					dir = home
+				}
 			}
-			// 自动模式下读取失败则退回当前目录。
 		}
 	}
 

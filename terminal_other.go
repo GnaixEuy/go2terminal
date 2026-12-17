@@ -19,6 +19,6 @@ func launch(cmd *exec.Cmd) error { return errUnsupportedOS }
 
 func notify(msg string) error { return errUnsupportedOS }
 
-func install(io.Writer) error { return errUnsupportedOS }
+func install(io.Writer, string) error { return errUnsupportedOS }
 
 func uninstall(io.Writer) error { return errUnsupportedOS }

@@ -26,6 +26,11 @@ func TestResolveDir(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	home, err := os.UserHomeDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+
 	cwd := func(d string) func() (string, error) { return func() (string, error) { return d, nil } }
 	finderOK := func() (string, error) { return sub, nil }
 	finderErr := func() (string, error) { return "", errors.New("no window") }
@@ -42,7 +47,8 @@ func TestResolveDir(t *testing.T) {
 		{name: "显式目录优先", opts: options{path: sub}, getwd: cwd(tmp), finder: finderOK, want: sub},
 		{name: "文件取所在目录", opts: options{path: file}, getwd: cwd(tmp), want: sub},
 		{name: "cwd 为根目录时用 Finder", getwd: cwd("/"), finder: finderOK, want: sub},
-		{name: "Finder 失败退回 cwd", getwd: cwd("/"), finder: finderErr, want: root},
+		{name: "Finder 失败且 cwd 为根目录时退回主目录", getwd: cwd("/"), finder: finderErr, want: home},
+		{name: "-finder 以外的 cwd 不调 Finder", getwd: cwd(tmp), finder: finderErr, want: tmp},
 		{name: "-finder 强制使用", opts: options{finder: true}, getwd: cwd(tmp), finder: finderOK, want: sub},
 		{name: "-finder 失败报错", opts: options{finder: true}, getwd: cwd(tmp), finder: finderErr, wantErr: "Finder"},
 		{name: "-finder 非 macOS 报错", opts: options{finder: true}, getwd: cwd(tmp), wantErr: "仅支持 macOS"},

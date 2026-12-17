@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"encoding/xml"
 	"errors"
 	"fmt"
 	"io"
@@ -15,7 +16,7 @@ const bundleID = "cn.gnaixeuy.go2terminal"
 
 // install 把当前程序包装成 ~/Applications/go2terminal.app，
 // 按住 ⌘ 拖到 Finder 工具栏后，点一下即可在当前 Finder 目录打开终端。
-func install(w io.Writer) error {
+func install(w io.Writer, terminal string) error {
 	app, err := appBundlePath()
 	if err != nil {
 		return err
@@ -41,7 +42,7 @@ func install(w io.Writer) error {
 	if err := copyFile(exe, filepath.Join(macOS, appName), 0o755); err != nil {
 		return err
 	}
-	if err := os.WriteFile(filepath.Join(app, "Contents", "Info.plist"), []byte(infoPlist()), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(app, "Contents", "Info.plist"), []byte(infoPlist(terminal)), 0o644); err != nil {
 		return err
 	}
 	// 重新做 ad-hoc 签名，避免 Apple Silicon 上因签名与 bundle 不匹配而无法启动。
@@ -49,6 +50,9 @@ func install(w io.Writer) error {
 		fmt.Fprintf(w, "警告：codesign 失败，应用可能无法启动：%s\n", strings.TrimSpace(string(out)))
 	}
 
+	if terminal != "" {
+		fmt.Fprintf(w, "默认终端：%s\n", terminal)
+	}
 	fmt.Fprintf(w, `已安装到 %s
 下一步：在 Finder 中打开 ~/Applications，按住 ⌘ 把 %s.app 拖到 Finder 工具栏。
 首次点击时 macOS 会请求「控制 Finder」的权限，允许后即可读取当前窗口目录。
@@ -111,7 +115,13 @@ func copyFile(src, dst string, perm os.FileMode) error {
 	return out.Close()
 }
 
-func infoPlist() string {
+func infoPlist(terminal string) string {
+	env := ""
+	if terminal != "" {
+		var b strings.Builder
+		_ = xml.EscapeText(&b, []byte(terminal))
+		env = "\t<key>LSEnvironment</key>\n\t<dict>\n\t\t<key>GO2TERMINAL_APP</key>\n\t\t<string>" + b.String() + "</string>\n\t</dict>\n"
+	}
 	return fmt.Sprintf(`<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -130,7 +140,7 @@ func infoPlist() string {
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>读取 Finder 前台窗口的目录，以便在该目录打开终端。</string>
-</dict>
+%[4]s</dict>
 </plist>
-`, appName, bundleID, version)
+`, appName, bundleID, version, env)
 }
