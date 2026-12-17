@@ -9,6 +9,7 @@
 [![CI](https://github.com/GnaixEuy/go2terminal/actions/workflows/ci.yml/badge.svg)](https://github.com/GnaixEuy/go2terminal/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/GnaixEuy/go2terminal?include_prereleases&sort=semver)](https://github.com/GnaixEuy/go2terminal/releases)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/GnaixEuy/go2terminal)](go.mod)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 
 [简体中文](README.md) | English
@@ -28,6 +29,7 @@
 - [FAQ](#faq)
 - [Uninstall](#uninstall)
 - [Development](#development)
+- [License](#license)
 
 ## Features
 
@@ -258,3 +260,7 @@ go build -ldflags "-X main.version=dev" -o go2terminal .
 - Pushing a `v*` tag runs the [release workflow](.github/workflows/release.yml), which builds all binaries and publishes a GitHub Release.
 
 Issues and pull requests are welcome. When adding a terminal, add its argument rule in `terminals.go` and a test in `main_test.go`.
+
+## License
+
+Released under the [MIT License](LICENSE).

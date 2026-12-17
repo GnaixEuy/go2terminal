@@ -9,6 +9,7 @@
 [![CI](https://github.com/GnaixEuy/go2terminal/actions/workflows/ci.yml/badge.svg)](https://github.com/GnaixEuy/go2terminal/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/GnaixEuy/go2terminal?include_prereleases&sort=semver)](https://github.com/GnaixEuy/go2terminal/releases)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/GnaixEuy/go2terminal)](go.mod)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 
 简体中文 | [English](README.en.md)
@@ -28,6 +29,7 @@
 - [常见问题](#常见问题)
 - [卸载](#卸载)
 - [开发](#开发)
+- [许可证](#许可证)
 
 ## 特性
 
@@ -256,3 +258,7 @@ go build -ldflags "-X main.version=dev" -o go2terminal .
 - 推送 `v*` 标签后，[Release 工作流](.github/workflows/release.yml) 会构建全部平台的二进制并发布到 GitHub Releases。
 
 欢迎提交 Issue 和 Pull Request：新增终端支持时，请在 `terminals.go` 中补充参数规则并在 `main_test.go` 中加上测试。
+
+## 许可证
+
+本项目基于 [MIT 许可证](LICENSE) 开源。
