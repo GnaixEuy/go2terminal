@@ -1,0 +1,4 @@
+/go2terminal
+*.exe
+/dist/
+.DS_Store

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="Windows：在资源管理器中右键选择「在此处打开终端 (go2terminal)」，在当前目录打开 Windows Terminal">
+  <style>
+    .ui { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .mono { font-family: "Cascadia Mono", Consolas, SFMono-Regular, Menlo, "Liberation Mono", monospace; font-size: 14px; }
+  </style>
+  <defs>
+    <linearGradient id="backdrop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7edf8"/>
+      <stop offset="1" stop-color="#d3ddef"/>
+    </linearGradient>
+    <linearGradient id="folder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="winfolder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd86b"/>
+      <stop offset="1" stop-color="#f4b63f"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1e293b" flood-opacity=".22"/>
+    </filter>
+    <symbol id="logo" viewBox="0 0 128 128">
+      <rect x="4" y="4" width="120" height="120" rx="28" fill="#1a212d"/>
+      <path d="M22 42a7 7 0 0 1 7-7h21l9 8h40a7 7 0 0 1 7 7v43a7 7 0 0 1-7 7H29a7 7 0 0 1-7-7z" fill="url(#folder)"/>
+      <path d="M41 61l13 11-13 11" fill="none" stroke="#0f141d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="62" y="79" width="26" height="7" rx="3.5" fill="#0f141d"/>
+    </symbol>
+    <symbol id="dir" viewBox="0 0 48 40">
+      <path d="M2 6a4 4 0 0 1 4-4h12l5 5h19a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="url(#winfolder)"/>
+    </symbol>
+    <symbol id="doc" viewBox="0 0 48 40">
+      <path d="M12 2h17l9 9v25a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#c3cad6" stroke-width="1.5"/>
+      <path d="M29 2v9h9" fill="#eef1f6" stroke="#c3cad6" stroke-width="1.5"/>
+    </symbol>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="20" fill="url(#backdrop)"/>
+
+  <!-- 资源管理器风格窗口 -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="40" width="490" height="336" rx="8" fill="#fff" stroke="#cfd6e2"/>
+  </g>
+  <g class="ui">
+    <path d="M32 48a8 8 0 0 1 8-8h474a8 8 0 0 1 8 8v66H32z" fill="#f3f5f9"/>
+    <line x1="32" y1="114" x2="522" y2="114" stroke="#e1e5ec"/>
+    <use href="#dir" x="46" y="50" width="20" height="17"/>
+    <text x="74" y="64" font-size="12" fill="#374151">demo-project</text>
+    <g stroke="#6b7280" stroke-width="1.3" fill="none">
+      <path d="M440 58h10"/>
+      <rect x="468" y="53" width="10" height="10"/>
+      <path d="M496 53l10 10M506 53l-10 10"/>
+    </g>
+    <rect x="46" y="80" width="462" height="24" rx="4" fill="#fff" stroke="#dde2ea"/>
+    <text x="58" y="97" font-size="12" fill="#4b5563" xml:space="preserve">C:  ›  Projects  ›  demo-project</text>
+
+    <g font-size="12" fill="#374151">
+      <use href="#dir" x="52" y="130" width="22" height="18"/><text x="84" y="144">src</text>
+      <use href="#dir" x="52" y="160" width="22" height="18"/><text x="84" y="174">docs</text>
+      <use href="#doc" x="52" y="190" width="22" height="18"/><text x="84" y="204">go.mod</text>
+      <use href="#doc" x="52" y="220" width="22" height="18"/><text x="84" y="234">main.go</text>
+      <use href="#doc" x="52" y="250" width="22" height="18"/><text x="84" y="264">README.md</text>
+    </g>
+
+    <!-- 右键菜单 -->
+    <g filter="url(#shadow)">
+      <rect x="206" y="136" width="290" height="226" rx="8" fill="#fbfbfc" stroke="#d6dbe4"/>
+    </g>
+    <g font-size="13" fill="#1f2937">
+      <text x="242" y="164">查看</text>
+      <text x="242" y="192">排序方式</text>
+      <text x="242" y="220">刷新</text>
+      <line x1="216" y1="234" x2="486" y2="234" stroke="#e3e7ee"/>
+      <rect x="214" y="242" width="274" height="32" rx="5" fill="#e6efff"/>
+      <rect x="214" y="246" width="3" height="24" rx="1.5" fill="#3b82f6"/>
+      <use href="#logo" x="222" y="249" width="18" height="18"/>
+      <text x="248" y="263" font-weight="600" fill="#0f172a">在此处打开终端 (go2terminal)</text>
+      <line x1="216" y1="284" x2="486" y2="284" stroke="#e3e7ee"/>
+      <text x="242" y="310">新建</text>
+      <text x="242" y="340">属性</text>
+    </g>
+    <path d="M430 262l0 24 6-6 5 11 4-2-5-11 8 0z" fill="#111827" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="186" cy="258" r="13" fill="#3b82f6"/>
+    <text x="186" y="263" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  </g>
+
+  <path d="M534 210C556 210 560 210 578 210" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+
+  <!-- Windows Terminal 风格窗口 -->
+  <g filter="url(#shadow)">
+    <rect x="592" y="74" width="340" height="272" rx="8" fill="#0c0f16"/>
+  </g>
+  <g class="ui">
+    <path d="M592 82a8 8 0 0 1 8-8h324a8 8 0 0 1 8 8v28H592z" fill="#1c2030"/>
+    <path d="M600 110v-22a6 6 0 0 1 6-6h132a6 6 0 0 1 6 6v22z" fill="#0c0f16"/>
+    <text x="616" y="101" font-size="12" fill="#e5e7eb">PowerShell</text>
+    <text x="728" y="101" font-size="13" fill="#9ca3af">×</text>
+    <text x="758" y="101" font-size="15" fill="#9ca3af">+</text>
+    <g stroke="#9ca3af" stroke-width="1.2" fill="none">
+      <path d="M856 92h9"/>
+      <rect x="880" y="87" width="9" height="9"/>
+      <path d="M904 87l9 9M913 87l-9 9"/>
+    </g>
+    <circle cx="922" cy="66" r="13" fill="#3b82f6"/>
+    <text x="922" y="71" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  </g>
+  <g class="mono" fill="#cccccc">
+    <text x="608" y="140">PS C:\Projects\demo-project&gt; pwd</text>
+    <text x="608" y="172" fill="#aab2c0">Path</text>
+    <text x="608" y="192" fill="#aab2c0">----</text>
+    <text x="608" y="212" fill="#aab2c0">C:\Projects\demo-project</text>
+    <text x="608" y="252">PS C:\Projects\demo-project&gt;</text>
+    <rect x="848" y="239" width="9" height="17" fill="#cccccc"/>
+  </g>
+</svg>
